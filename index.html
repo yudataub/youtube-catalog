@@ -35,7 +35,7 @@ h1{margin:0;font-size:1.6rem;font-weight:800}
 #totop.show{display:block}
 .ctx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 0;font-size:1.25rem;font-weight:800;color:#1e1b4b}
 .ctxt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:1 1 auto}
-.ctx .view{flex:0 0 auto;align-self:center}
+.ctx .view{flex:0 0 auto;align-self:center}.ctx .kt-acct{flex:0 0 auto;align-self:center}
 .ctx .cn{font-size:.95rem;font-weight:500;color:var(--muted)}
 .tabsep{width:1px;align-self:stretch;background:#cfd3e3;margin:2px 4px}
 .tab.aux{border-style:dashed;background:#fbfbfe}
@@ -184,7 +184,7 @@ main{padding:8px 16px 60px}
   <div class="tabs" id="tabs"></div>
   <div class="tabs sub" id="subtabs"></div>
   <div class="ctx"><span id="ctx" class="ctxt"></span>
-    <span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
+    <span class="kt-acct"></span><span class="view" role="group" aria-label="תצוגה"><button data-view="grid">▦ כרטיסים</button><button data-view="list">☰ רשימה</button></span></div>
   <main id="main"><nav class="sidx" aria-label="נושאים"><p>2,489 חומרי לימוד ב-13 נושאים. <a href="t/index.html">רשימת כל הנושאים</a> · לכל נושא דף משלו:</p><ul><li><a href="t/t1.html">📖 פרשת השבוע</a> (217)</li><li><a href="t/t2.html">📚 משנה וגמרא</a> (50)</li><li><a href="t/t3.html">⚖️ הלכה</a> (26)</li><li><a href="t/t4.html">❤️ אהבת השם ואמונה</a> (151)</li><li><a href="t/t5.html">🕍 חגים ומועדים</a> (152)</li><li><a href="t/t6.html">🌍 ארץ ישראל</a> (249)</li><li><a href="t/t7.html">📖 סיפורים וחסידות</a> (112)</li><li><a href="t/t8.html">👨‍👩‍👧 חינוך ומשפחה</a> (118)</li><li><a href="t/t9.html">✨ שמחה ואושר</a> (360)</li><li><a href="t/t10.html">✡️ מחזור החיים</a> (93)</li><li><a href="t/t11.html">🎵 שירים ומוזיקה</a> (339)</li><li><a href="t/t12.html">🤖 בינה מלאכותית</a> (12)</li><li><a href="t/t13.html">🔹 שונות</a> (610)</li></ul></nav></main>
 </div>
 
@@ -463,6 +463,8 @@ document.getElementById("src").addEventListener("change", e => { state.src = e.t
 document.getElementById("grade").addEventListener("change", e => { state.grade = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
 window.addEventListener("ratings-ready", () => D && render());
+// my lists came from another device (lists.js, the user 9.12.2026): read them again
+window.addEventListener("kt-lists-changed", () => { if (!D) return; FAV = new Set(load("fav", [])); MINE = load("mine", {}); render(); });
 function setView(v) {
   document.getElementById("main").classList.toggle("grid", v === "grid");
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === v));
@@ -558,5 +560,6 @@ window.__ratingsApi = {fetchRatings, submitRating, ratingsCache};
 getDocs(collection(db, "ratings")).then(s => s.forEach(d => ratingsCache.set(d.id, d.data()))).catch(e => console.error("ratings failed", e))
   .then(() => window.dispatchEvent(new Event("ratings-ready")));
 </script>
+<script type="module" src="https://www.kol-toda.co.il/lists/lists.js"></script>
 </body>
 </html>
